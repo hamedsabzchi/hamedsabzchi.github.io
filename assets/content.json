@@ -1,0 +1,435 @@
+{
+  "name": "Hamed Sabzchi Dehkharghani",
+  "profiles": {
+    "GitHub": "https://github.com/hamedsabzchi",
+    "Google Scholar": "https://scholar.google.com/citations?user=yFb0kDoAAAAJ&hl=en",
+    "ResearchGate": "https://www.researchgate.net/profile/Hamed-Sabzchi-Dehkharghani",
+    "LinkedIn": "https://www.linkedin.com/in/hamed-sabzchi-dehkharghani-823906184/",
+    "ORCID": "https://orcid.org/0000-0001-8647-7536"
+  },
+  "projects": [
+    {
+      "slug": "land-cover",
+      "title": "Mapping land cover in Libya",
+      "short": "Land-cover mapping",
+      "category": "Land cover",
+      "tag": "AlphaEarth · Random Forest",
+      "repo": "libya-automated-land-cover-mapping",
+      "doi": "10.5281/zenodo.22798666",
+      "intro": "I built a tool to classify land into 12 categories and check whether two implementations produce the same results.",
+      "question": "Can researchers reproduce a land-cover classification when they move from the Earth Engine Code Editor to a Python notebook?",
+      "method": "Each year has its own Random Forest model. I combine 64 features from AlphaEarth Foundations at 10 m resolution with elevation and terrain derived from SRTM. A fallback year supplies missing satellite values. Rules that compare years help resolve the final class.",
+      "contribution": "I wrote the Python workflow, built the Colab interface and added a way to save a session and recover its results. A language assistant can explain recorded accuracy tables and prepare a request for another year. The user reviews the request before it runs.",
+      "outputs": [
+        "An interactive 12-class map with an annual comparison",
+        "A 10 m GeoTIFF export of a selected tile from Colab",
+        "Saved accuracy tables and confusion matrices",
+        "A separate Streamlit interface for maps and accuracy reports"
+      ],
+      "limits": "The accuracy assessment uses an internal holdout sample. Nearby observations may be similar, so testing in new areas still matters. Running the notebook requires Earth Engine access and permission to use the source data.",
+      "colab": "https://colab.research.google.com/github/hamedsabzchi/libya-automated-land-cover-mapping/blob/main/python/Libya_Land_Cover_Assistant.ipynb",
+      "country": "Libya",
+      "image": "tripoli",
+      "caption": "Tripoli on the Mediterranean coast of Libya",
+      "credit": "NASA Johnson Space Center · ISS023-E-009475",
+      "source": "https://commons.wikimedia.org/wiki/File:Tripoli,_Libya.JPG"
+    },
+    {
+      "slug": "bioclimate",
+      "title": "Climate zones across Libya",
+      "short": "Bioclimatic zoning",
+      "category": "Climate",
+      "tag": "Emberger Q₂ · Earth Engine",
+      "repo": "libya-emberger-bioclimate",
+      "doi": "10.5281/zenodo.22151541",
+      "intro": "Five combinations of rainfall and temperature data reveal where climate classifications depend on the dataset.",
+      "question": "If two climate datasets cover the same years, do they put the boundary between arid and semi-arid land in the same place?",
+      "method": "I calculate the Emberger moisture index and winter temperature classes using WorldClim, TerraClimate, ERA5-Land and CHIRPS. A comparison over a shared period, such as 1991–2020, isolates the effect of switching between TerraClimate and ERA5-Land.",
+      "contribution": "I implemented the calculations in Earth Engine JavaScript and Python. The notebook lets users change the reference period, compare classifications and export the underlying index alongside the resulting zones.",
+      "outputs": [
+        "Historical and recent climate zones",
+        "Winter temperature classes and moisture index values",
+        "Maps showing where two datasets agree and how many classes separate them",
+        "Regional area estimates and GeoTIFF exports"
+      ],
+      "limits": "Agreement between datasets shows sensitivity to the inputs. Checking accuracy requires observations from independent weather stations. Crop suitability also depends on soil, water access and crop requirements.",
+      "colab": "https://colab.research.google.com/github/hamedsabzchi/libya-emberger-bioclimate/blob/main/python/02_full_bioclimate_colab.ipynb",
+      "country": "Libya",
+      "image": "marzuq",
+      "caption": "Dune ridges in the Marzuq Sand Sea, southwestern Libya",
+      "credit": "NASA Johnson Space Center · ISS018-E-14770",
+      "source": "https://science.nasa.gov/earth/earth-observatory/sand-dunes-marzuq-sand-sea-southwest-libya-36675/"
+    },
+    {
+      "slug": "growing-period",
+      "title": "How long can crops grow?",
+      "short": "Length of growing period",
+      "category": "Crop water",
+      "tag": "Water balance · SoilGrids",
+      "repo": "libya-length-of-growing-period",
+      "doi": "10.5281/zenodo.22181790",
+      "intro": "A monthly water balance shows how much the length of a potential growing season depends on water stored in the soil.",
+      "question": "How many months are both warm and wet enough for growth when the soil can carry water from one month into the next?",
+      "method": "I start each growing year in November and follow rainfall, temperature, evaporative demand and soil water through October. The model tests two moisture rules. I count the qualifying months each year and map the median for each pixel across years.",
+      "contribution": "I built the Earth Engine and Python versions, a Colab interface and tests. Users can choose a fixed storage capacity or a spatial estimate based on SoilGrids for the top 60 cm of soil. The rainfall options include CHIRPS, TerraClimate and ERA5-Land.",
+      "outputs": [
+        "Annual and median growing-period estimates",
+        "Comparisons of water storage and moisture rules",
+        "Class areas and maps for the selected years",
+        "GeoTIFF exports with the selected settings"
+      ],
+      "limits": "The indicator describes climate potential. It cannot determine a crop-specific planting date or yield on its own. Soil storage capacity is an assumption about the reservoir, and actual soil moisture at the beginning of a season can differ.",
+      "colab": "https://colab.research.google.com/github/hamedsabzchi/libya-length-of-growing-period/blob/main/python/02_full_lgp_colab.ipynb",
+      "country": "Libya",
+      "image": "kufra",
+      "caption": "Circular irrigated fields in the Kufra region of Libya",
+      "credit": "NASA Johnson Space Center · ISS015-E-36081",
+      "source": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=36081&mission=ISS015&roll=E"
+    },
+    {
+      "slug": "agricultural-analysis",
+      "title": "Assessing farmland in Cameroon",
+      "short": "Agricultural data for Parcel A",
+      "category": "Agricultural planning",
+      "tag": "Python · Geospatial data",
+      "repo": "parcel-a-agri-geospatial",
+      "doi": "",
+      "intro": "For a proposed 5,127-hectare study area, I checked 48 data sources before comparing maize suitability and yield scenarios.",
+      "question": "Which agricultural datasets cover the study area, and how much can they tell us before the boundary is confirmed?",
+      "method": "I started with seven boundary points and compared the calculated area with the area in the source report. A second notebook checks coverage, resolution, missing values, access and licensing. A third assembles maps, historical series and maize scenarios.",
+      "contribution": "I built a Python inventory and an offline dashboard. For the maize extension, the workflow checks 254 additional rasters and reads only the windows that intersect the study area. It compares four future periods, three climate scenarios and five models.",
+      "outputs": [
+        "A mapped candidate boundary and area check",
+        "A 48-source inventory with sample and access checks",
+        "Historical series and modeled maize scenarios",
+        "An offline dashboard with maps, filters and tables"
+      ],
+      "limits": "The landowner still needs to confirm the candidate boundary. The future 1 km continuous suitability layer remains unavailable pending verified source files. Model scenarios alone cannot establish farm performance.",
+      "colab": "https://colab.research.google.com/github/hamedsabzchi/parcel-a-agri-geospatial/blob/main/notebooks/03_data_inventory_visualization.ipynb",
+      "country": "Cameroon",
+      "image": "cameroon",
+      "caption": "Regional context in Cameroon, showing the landscape around Lake Nyos. The Parcel A boundary is shown separately below.",
+      "credit": "Jesse Allen, NASA Earth Observatory · Landsat data from USGS",
+      "source": "https://science.nasa.gov/earth/earth-observatory/lake-nyos-cameroon-86244/"
+    }
+  ],
+  "publications": [
+    {
+      "title": "Historical assessment of agricultural drought impact in the Syrian Arab Republic (2021–2025)",
+      "year": 2026,
+      "kind": "FAO reports",
+      "venue": "FAO",
+      "authors": "H. Sabzchi Dehkharghani et al.",
+      "doi": "10.4060/ce0956en",
+      "topic": "Drought & resilience",
+      "note": "",
+      "url": "https://doi.org/10.4060/ce0956en"
+    },
+    {
+      "title": "Assessing urban water consumption dynamics using machine learning and spatial variables under normal and pandemic conditions: A case study",
+      "year": 2026,
+      "kind": "Journal articles",
+      "venue": "Scientific Reports",
+      "authors": "H. Sabzchi-Dehkharghani, A. Majnooni-Heris, A. Fakherifard, M. J. S. Safari & B. Shakouri",
+      "doi": "10.1038/s41598-026-74028-y",
+      "topic": "Water & machine learning",
+      "note": "",
+      "url": "https://doi.org/10.1038/s41598-026-74028-y"
+    },
+    {
+      "title": "Farmer-Led Strategies for Water Conservation in the Urmia Lake Basin, Iran",
+      "year": 2026,
+      "kind": "Journal articles",
+      "venue": "Irrigation and Drainage 75(2), 840–855",
+      "authors": "S. Besharat et al., including H. Sabzchi-Dehkharghani",
+      "doi": "10.1002/ird.70073",
+      "topic": "Water & livelihoods",
+      "note": "First published online in December 2025.",
+      "url": "https://doi.org/10.1002/ird.70073"
+    },
+    {
+      "title": "AI-Augmented spatio-temporal modeling of acute malnutrition risks embedded in livelihoods systems: lessons from South Sudan",
+      "year": 2026,
+      "kind": "Conference work",
+      "venue": "ICAS X · Kraków, Poland · 8–10 July 2026",
+      "authors": "G. Luc, L. Silva da Silva, H. Sabzchi Dehkharghani et al.",
+      "doi": "",
+      "topic": "AI & livelihoods",
+      "note": "",
+      "url": "https://www.isi-next.org/abstracts/submission/3887/view/"
+    },
+    {
+      "title": "Assessing vegetation changes in agriculture and forestry during the conflict in Lebanon – October 2023 to October 2024",
+      "year": 2025,
+      "kind": "FAO reports",
+      "venue": "FAO & UNITAR",
+      "authors": "H. Sabzchi-Dehkharghani et al.",
+      "doi": "10.4060/cd5364en",
+      "topic": "Vegetation & conflict impacts",
+      "note": "",
+      "url": "https://doi.org/10.4060/cd5364en"
+    },
+    {
+      "title": "Historical analysis of the impacts of floods on agriculture in the Sudan: Towards strengthening early warning for resilient and sustainable agriculture",
+      "year": 2025,
+      "kind": "FAO reports",
+      "venue": "FAO",
+      "authors": "H. Sabzchi-Dehkharghani et al.",
+      "doi": "10.4060/cd5737en",
+      "topic": "Floods & early warning",
+      "note": "",
+      "url": "https://doi.org/10.4060/cd5737en"
+    },
+    {
+      "title": "A remote sensing assessment of cultivated cropland area in the Sudan during the summer season – June to October 2024",
+      "year": 2025,
+      "kind": "FAO reports",
+      "venue": "FAO",
+      "authors": "A. Barhy, R. Jalal, H. Sabzchi-Dehkharghani et al.",
+      "doi": "10.4060/cd5690en",
+      "topic": "Cropland monitoring",
+      "note": "",
+      "url": "https://doi.org/10.4060/cd5690en"
+    },
+    {
+      "title": "Suivi des terres agricoles cultivées au Burkina Faso (2018–2024): une analyse par télédétection pour la sécurité alimentaire",
+      "year": 2025,
+      "kind": "FAO reports",
+      "venue": "FAO",
+      "authors": "A. Ghosh, H. Sabzchi-Dehkharghani et al.",
+      "doi": "10.4060/cd7519fr",
+      "topic": "Cropland & food security",
+      "note": "",
+      "url": "https://doi.org/10.4060/cd7519fr"
+    },
+    {
+      "title": "Estimating Gross and Net Primary Productivities Using Earth Observation Products: a Review",
+      "year": 2024,
+      "kind": "Journal articles",
+      "venue": "Environmental Modeling & Assessment 29, 179–200",
+      "authors": "H. Sabzchi-Dehkharghani, A. Biswas, S. Gajbhiye Meshram & A. Majnooni-Heris",
+      "doi": "10.1007/s10666-023-09927-9",
+      "topic": "Productivity & remote sensing",
+      "note": "First published online in 2023.",
+      "url": "https://doi.org/10.1007/s10666-023-09927-9"
+    },
+    {
+      "title": "Estimation of household water consumption pattern in a metropolitan area taking the impact of the COVID-19 pandemic",
+      "year": 2023,
+      "kind": "Journal articles",
+      "venue": "International Journal of Environmental Science and Technology 20, 3161–3176",
+      "authors": "H. Sabzchi-Dehkharghani, A. Majnooni-Heris, A. Fakherifard & R. Yegani",
+      "doi": "10.1007/s13762-023-04761-8",
+      "topic": "Urban water",
+      "note": "",
+      "url": "https://doi.org/10.1007/s13762-023-04761-8"
+    },
+    {
+      "title": "Investigation of SARS-CoV-2 RNA contamination in water supply resources of Tabriz metropolitan during a peak of COVID-19 pandemic",
+      "year": 2023,
+      "kind": "Journal articles",
+      "venue": "Sustainable Water Resources Management 9, 21",
+      "authors": "H. Sabzchi-Dehkharghani et al.",
+      "doi": "10.1007/s40899-022-00809-8",
+      "topic": "Water quality",
+      "note": "",
+      "url": "https://doi.org/10.1007/s40899-022-00809-8"
+    },
+    {
+      "title": "Recognition of different yield potentials among rain-fed wheat fields before harvest using remote sensing",
+      "year": 2021,
+      "kind": "Journal articles",
+      "venue": "Agricultural Water Management 245, 106611",
+      "authors": "H. Sabzchi-Dehkharghani, A. H. Nazemi, A. A. Sadraddini, A. Majnooni-Heris & A. Biswas",
+      "doi": "10.1016/j.agwat.2020.106611",
+      "topic": "Crop water & yield",
+      "note": "",
+      "url": "https://doi.org/10.1016/j.agwat.2020.106611"
+    },
+    {
+      "title": "A New Method to Detect Irrigated and Rainfed Wheat Pixels Using MODIS Satellite Images (Case Study: Ahar County)",
+      "year": 2021,
+      "kind": "Journal articles",
+      "venue": "Iranian Remote Sensing & GIS",
+      "authors": "A. H. Nazemi, H. Sabzchi-Dehkharghani, A. A. Sadraddini & A. Majnooni-Heris",
+      "doi": "10.29252/ijrsgis.2021.214013.0",
+      "topic": "Crop mapping",
+      "note": "",
+      "url": "https://doi.org/10.29252/ijrsgis.2021.214013.0"
+    },
+    {
+      "title": "Application of SEBAL algorithm in estimating maximum daily demand of rain-fed wheat from green water resources using MODIS images (Case study: Ahar county)",
+      "year": 2020,
+      "kind": "Journal articles",
+      "venue": "RS & GIS for Natural Resources 11(1)",
+      "authors": "A. A. Sadraddini, H. Sabzchi-Dehkharghani, A. H. Nazemi & A. Majnooni-Heris",
+      "doi": "",
+      "topic": "Evapotranspiration",
+      "note": "In Persian.",
+      "url": "https://scholar.google.com/scholar?q=Application%20of%20SEBAL%20algorithm%20in%20estimating%20maximum%20daily%20demand%20of%20rain-fed%20wheat%20from%20green%20water%20resources%20using%20MODIS%20images%20%28Case%20study%3A%20Ahar%20county%29"
+    },
+    {
+      "title": "Investigation on the Construction Experiences of Water Intake Structures on Aras River",
+      "year": 2013,
+      "kind": "Conference work",
+      "venue": "Iranian Conference on Construction Experiences of Hydraulic Structures and Irrigation and Drainage Networks · University of Tehran",
+      "authors": "H. Sabzchi-Dehkharghani & G. Shirinzadeh",
+      "doi": "",
+      "topic": "Hydraulic structures",
+      "note": "",
+      "url": "https://scholar.google.com/scholar?q=Investigation%20on%20the%20Construction%20Experiences%20of%20Water%20Intake%20Structures%20on%20Aras%20River"
+    },
+    {
+      "title": "Modification of Arya and Paris Linear Method to Estimate Soil-Water Characteristic Curve",
+      "year": 2012,
+      "kind": "Journal articles",
+      "venue": "Water and Soil Science Journal · University of Tabriz",
+      "authors": "H. Sabzchi-Dehkharghani, M. Bazzaneh, H. Rezai, J. Behmanesh & G. Shirinzadeh",
+      "doi": "",
+      "topic": "Soil water",
+      "note": "",
+      "url": "https://scholar.google.com/scholar?q=Modification%20of%20Arya%20and%20Paris%20Linear%20Method%20to%20Estimate%20Soil-Water%20Characteristic%20Curve"
+    },
+    {
+      "title": "Investigation on the Causes of Low Water Use Efficiency in Goordian Pressurized Irrigation System",
+      "year": 2012,
+      "kind": "Conference work",
+      "venue": "National Conference on Agriculture Water Management · University of Tehran",
+      "authors": "H. Sabzchi-Dehkharghani, H. Rezai, M. Montaseri & G. Shirinzadeh",
+      "doi": "",
+      "topic": "Irrigation performance",
+      "note": "",
+      "url": "https://scholar.google.com/scholar?q=Investigation%20on%20the%20Causes%20of%20Low%20Water%20Use%20Efficiency%20in%20Goordian%20Pressurized%20Irrigation%20System"
+    },
+    {
+      "title": "Effect of Root Absorption on Transpiration, Soil and Weather Modeling",
+      "year": 2011,
+      "kind": "Conference work",
+      "venue": "Shahid Bahonar Kerman University",
+      "authors": "N. Khanmohammadi, H. Sabzchi-Dehkharghani & S. Besharat",
+      "doi": "",
+      "topic": "Soil–plant–water",
+      "note": "",
+      "url": "https://scholar.google.com/scholar?q=Effect%20of%20Root%20Absorption%20on%20Transpiration%2C%20Soil%20and%20Weather%20Modeling"
+    },
+    {
+      "title": "Investigation on the Root-Water-Soil Models",
+      "year": 2011,
+      "kind": "Conference work",
+      "venue": "First International Conference on Plant, Water, Soil and Weather Modeling · Shahid Bahonar Kerman University",
+      "authors": "H. Sabzchi-Dehkharghani, N. Khanmohammadi & S. Besharat",
+      "doi": "",
+      "topic": "Soil–plant–water",
+      "note": "",
+      "url": "https://scholar.google.com/scholar?q=Investigation%20on%20the%20Root-Water-Soil%20Models"
+    }
+  ],
+  "email": "h.sabzchi.d@gmail.com",
+  "location": "Rome, Italy",
+  "bio": [
+    "I’m a water engineer and geospatial specialist at the Food and Agriculture Organization of the United Nations (FAO) in Rome. I use satellite imagery and field measurements to study how much water crops use and where drought or flooding threatens farmland.",
+    "My first projects took me into irrigation networks in Iran. For my PhD at the University of Tabriz, I used satellite data to estimate wheat yield and water use. I also studied crop water productivity at the University of Alberta.",
+    "Alongside my work at FAO, I build tools in Python and Google Earth Engine that other researchers can use to map land cover, compare climate data and estimate the length of the growing season."
+  ],
+  "featured": [
+    {
+      "index": 1,
+      "title": "Water demand across Tabriz",
+      "text": "During the pandemic, water use fell in some higher-income neighborhoods and rose in garden houses on the edge of Tabriz. A citywide average would have hidden that shift."
+    },
+    {
+      "index": 2,
+      "title": "Water conservation in the Urmia basin",
+      "text": "Our team worked with farmers on ways to conserve water that fit the crops they grow and the equipment they already use."
+    },
+    {
+      "index": 11,
+      "title": "Wheat yield before harvest",
+      "text": "Can we tell which rain-fed fields have higher yield potential before harvest? We used satellite observations to distinguish differences between wheat fields."
+    }
+  ],
+  "assessments": [
+    {
+      "index": 0,
+      "place": "Syria",
+      "title": "Agricultural drought",
+      "text": "I led an assessment of where drought affected agriculture from 2021 to 2025, how often it returned and how long it lasted."
+    },
+    {
+      "index": 5,
+      "place": "Sudan",
+      "title": "Floods and farmland",
+      "text": "I led a study of flooding from 2012 to 2024 to help early warning teams identify agricultural areas repeatedly exposed to flooding."
+    },
+    {
+      "index": 4,
+      "place": "Lebanon",
+      "title": "Vegetation change during conflict",
+      "text": "For FAO and UNITAR, I compared Landsat observations with a 2019–2023 baseline and checked vegetation losses on farms and in forests against very high resolution images."
+    }
+  ],
+  "positions": [
+    [
+      "Nov 2024 – present",
+      "Geospatial Specialist",
+      "FAO Headquarters · Rome, Italy",
+      "I coordinate geospatial inputs for climate planning in Libya. I also used Sentinel-1 and Sentinel-2 to map saline and non-saline water bodies at 20 m. The classifier reached 94% overall accuracy on a 30% holdout sample."
+    ],
+    [
+      "Mar – Oct 2024",
+      "National Expert on Water Productivity and Reporting",
+      "FAO Iran",
+      "I developed irrigation performance protocols for pilot sites in Kerman, Yazd and Khorasan Razavi and helped teams assess ways to reduce water losses."
+    ],
+    [
+      "2021 and 2022",
+      "Water and Irrigation Management Consultant",
+      "FAO Iran",
+      "I worked on water and soil rehabilitation after flooding, then developed an action plan for reducing evapotranspiration in the Urmia Lake Basin."
+    ],
+    [
+      "2018 – 2019",
+      "Earth observation research",
+      "University of Alberta · Edmonton, Canada",
+      "I used satellite data to estimate evapotranspiration and water productivity and to study crop yield."
+    ],
+    [
+      "2010 – 2021",
+      "Irrigation engineering assignments",
+      "Farazab, Nehadab and Ravanab Ariya · Iran",
+      "I evaluated the 1,700-hectare Goordian network and contributed to design and supervision of the 3,200-hectare Gigaj irrigation and drainage network."
+    ]
+  ],
+  "degrees": [
+    [
+      "2013 – 2020",
+      "PhD in Agricultural Engineering",
+      "University of Tabriz",
+      "Irrigation and drainage. My dissertation studied wheat evapotranspiration, yield and water productivity using remote sensing."
+    ],
+    [
+      "2009 – 2012",
+      "MSc in Agricultural Engineering",
+      "Urmia University",
+      "Irrigation and drainage. I evaluated the performance of the Goordian pressurized irrigation system."
+    ],
+    [
+      "2005 – 2009",
+      "BSc in Agricultural Water Engineering",
+      "University of Tabriz",
+      ""
+    ]
+  ],
+  "talks": [
+    [
+      "July 2026",
+      "Acute malnutrition risk in South Sudan",
+      "I co-authored a contribution to ICAS X in Kraków on modeling how the risk of acute malnutrition varies across places, seasons and livelihood systems."
+    ],
+    [
+      "November 2025",
+      "Flood monitoring in Sudan",
+      "I presented the Sudan flood assessment at the MAMI WATA course and workshop at Sapienza University of Rome."
+    ]
+  ]
+}

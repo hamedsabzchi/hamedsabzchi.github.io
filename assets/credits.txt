@@ -1,0 +1,30 @@
+Imagery and data credits
+
+Lake Urmia, Iran, September 2020 and September 2023
+Lauren Dauphin, NASA Earth Observatory. Landsat 8 and 9 data from the U.S. Geological Survey. Both scenes use the same extent. The portfolio displays a shared crop with an option to view the full frame.
+https://science.nasa.gov/earth/earth-observatory/lake-urmia-shrivels-again-151913/
+
+El Gezira, Sudan
+NASA/GSFC/METI/ERSDAC/JAROS and the U.S./Japan ASTER Science Team. Terra ASTER, 25 December 2006.
+https://science.nasa.gov/earth/earth-observatory/el-gezira-sudan-8747/
+
+Tripoli, Libya
+NASA Johnson Space Center, ISS023-E-009475, via Wikimedia Commons.
+https://commons.wikimedia.org/wiki/File:Tripoli,_Libya.JPG
+
+Marzuq Sand Sea, southwestern Libya
+NASA Johnson Space Center, ISS Crew Earth Observations, Expedition 18, ISS018-E-14770.
+https://science.nasa.gov/earth/earth-observatory/sand-dunes-marzuq-sand-sea-southwest-libya-36675/
+
+Kufra area, Libya
+NASA Johnson Space Center, ISS015-E-36081.
+https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=36081&mission=ISS015&roll=E
+
+Lake Nyos region, Cameroon
+Jesse Allen, NASA Earth Observatory, using Landsat data from the U.S. Geological Survey. This is a regional illustration, separate from the study parcel.
+https://science.nasa.gov/earth/earth-observatory/lake-nyos-cameroon-86244/
+
+The Parcel A diagram is derived from the author's public UTM coordinates.
+https://github.com/hamedsabzchi/parcel-a-agri-geospatial/blob/main/data/aoi/source_vertices_utm33n.csv
+
+The photographs provide context. Image and data credits do not imply endorsement.
