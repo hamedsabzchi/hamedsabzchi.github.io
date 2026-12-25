@@ -327,9 +327,10 @@
   "email": "h.sabzchi.d@gmail.com",
   "location": "Rome, Italy",
   "bio": [
-    "Dr Hamed Sabzchi Dehkharghani is a water engineer with 15 years of experience in engineering consultancy, applied research and international development. At the Food and Agriculture Organization of the United Nations (FAO), he specialises in the use of Earth observation for agricultural water management and climate risk assessment.",
-    "He is the lead author of FAO reports on agricultural drought in Syria, flood impacts in Sudan and vegetation change during the conflict in Lebanon. He also coordinates geospatial analysis for Libya’s Green Climate Fund readiness activities, working with national counterparts on water access, crop suitability and climate risk.",
-    "He holds a PhD in Agricultural Engineering from the University of Tabriz, where he also completed postdoctoral research on urban water demand. At the University of Alberta, he developed remote sensing methods to estimate crop evapotranspiration and water productivity."
+    "Dr Hamed Sabzchi Dehkharghani is an agricultural engineer and Earth observation researcher with 15 years of experience in engineering consultancy, academia and international development. His work connects the management of water on farms and in cities with broader questions of food security and climate adaptation.",
+    "As a Geospatial Specialist at the Rome headquarters of the Food and Agriculture Organization of the United Nations (FAO), he works with country offices and national institutions across Africa and the Middle East. He coordinates geospatial contributions to climate adaptation planning, develops agricultural monitoring systems and trains national teams in field validation. He is the lead author of FAO assessments of the effects of drought, flooding and conflict on agriculture.",
+    "His engineering practice in Iran included the design, construction supervision and performance evaluation of irrigation and drainage networks. He holds a PhD in Agricultural Engineering from the University of Tabriz. His research there and at the University of Alberta in Canada focused on estimating crop water use, yield and water productivity from satellite observations. His postdoctoral work in Tabriz examined how household water demand varies across urban neighbourhoods.",
+    "His independent research combines geospatial science and applied artificial intelligence. He develops software for land-cover mapping, bioclimatic zoning and crop suitability analysis. His AI-assisted mapping tools allow analysts to review proposed analyses before execution and trace reported results back to the underlying data."
   ],
   "featured": [
     {
@@ -373,13 +374,19 @@
       "Nov 2024 – present",
       "Geospatial Specialist",
       "FAO Headquarters · Rome, Italy",
-      "I coordinate geospatial analysis for climate adaptation planning in Libya, guide field sampling and validate satellite products. For Libya’s water bodies, I combined Sentinel-1 and Sentinel-2 data to distinguish saline and non-saline waters at 20 m resolution. The classification achieved 94% overall accuracy on a 30% holdout sample (kappa = 0.89)."
+      "I coordinate geospatial inputs to Libya’s Green Climate Fund readiness activities across teams working on climate risk, water access, crop suitability and the links between water, energy, food and ecosystems. I also developed a 20 m classification of saline and non-saline water bodies in Libya. The Sentinel-1 and Sentinel-2 model achieved 94% overall accuracy on a 30% holdout sample (kappa = 0.89)."
     ],
     [
       "Mar – Oct 2024",
       "National Expert on Water Productivity and Reporting",
       "FAO · Tehran, Iran",
       "Developed standard protocols for evaluating irrigation performance in Kerman, Yazd and Khorasan Razavi. Assessed non-productive water use, prepared technical specifications and coordinated final project reporting."
+    ],
+    [
+      "2023",
+      "Conservation agriculture and irrigation management",
+      "FAO · Iran · Two project assignments",
+      "Contributed to a conservation agriculture project on rainfed production and helped prepare a proposal for smart irrigation management in the Lake Urmia basin."
     ],
     [
       "2021 and 2022",
@@ -430,6 +437,28 @@
       "November 2025",
       "Satellite assessment of flood impacts in Sudan",
       "Presented FAO’s historical assessment of agricultural flood exposure at the MAMI WATA course and workshop, Sapienza University of Rome."
+    ]
+  ],
+  "overview": [
+    "I am an agricultural engineer and Earth observation researcher with 15 years of experience in consultancy, academic research and international development. I have designed and evaluated irrigation networks, developed satellite methods for estimating crop water productivity and modelled urban water demand.",
+    "At FAO, I work with national institutions across Africa and the Middle East to monitor agriculture and assess climate risks to food security. In my independent research, I develop software that uses satellite data, water balance models and machine learning to assess land and water resources."
+  ],
+  "profile_sections": [
+    [
+      "Engineering practice and agricultural water management",
+      "I have worked on irrigation and drainage networks from hydraulic design through construction supervision and field evaluation. In Iran, I coordinated performance audits of the 1,700 ha Goordian irrigation system. My subsequent assignments with FAO covered water productivity, irrigation scheduling, conservation agriculture and the rehabilitation of flood-affected land."
+    ],
+    [
+      "Academic research in Iran and Canada",
+      "My doctoral research at the University of Tabriz focused on estimating wheat evapotranspiration, yield and water productivity from satellite observations. At the University of Alberta, I developed remote sensing methods for crop monitoring. My postdoctoral research in Tabriz combined household consumption records with satellite and socioeconomic data to explain how urban water demand varies across neighbourhoods."
+    ],
+    [
+      "International cooperation and food security",
+      "At the Food and Agriculture Organization of the United Nations (FAO), I coordinate geospatial analyses for Libya’s climate adaptation planning with specialists in water, agriculture and climate risk. I also work with country offices and national institutions on crop monitoring and early warning. This includes designing field surveys, training local teams and validating satellite products before their use in food security assessments."
+    ],
+    [
+      "Scientific software and applied AI",
+      "I develop scientific software for land-cover classification, bioclimatic zoning and crop suitability assessment. My mapping research combines satellite foundation models with terrain data and machine learning. I have also built an AI assistant that translates an analyst’s request into a proposed mapping task, waits for approval and explains the results using the recorded model outputs."
     ]
   ]
 }
