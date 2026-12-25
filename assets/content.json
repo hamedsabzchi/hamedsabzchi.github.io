@@ -10,23 +10,23 @@
   "projects": [
     {
       "slug": "land-cover",
-      "title": "Mapping land cover in Libya",
+      "title": "Land-cover classification in Libya",
       "short": "Land-cover mapping",
       "category": "Land cover",
       "tag": "AlphaEarth · Random Forest",
       "repo": "libya-automated-land-cover-mapping",
       "doi": "10.5281/zenodo.22798666",
-      "intro": "I built a tool to classify land into 12 categories and check whether two implementations produce the same results.",
-      "question": "Can researchers reproduce a land-cover classification when they move from the Earth Engine Code Editor to a Python notebook?",
-      "method": "Each year has its own Random Forest model. I combine 64 features from AlphaEarth Foundations at 10 m resolution with elevation and terrain derived from SRTM. A fallback year supplies missing satellite values. Rules that compare years help resolve the final class.",
-      "contribution": "I wrote the Python workflow, built the Colab interface and added a way to save a session and recover its results. A language assistant can explain recorded accuracy tables and prepare a request for another year. The user reviews the request before it runs.",
+      "intro": "A 10 m classification of 12 land-cover types across Libya combines satellite embeddings, terrain attributes and annual Random Forest models.",
+      "question": "Annual classification and temporal consistency",
+      "method": "The model combines 64-dimensional AlphaEarth Foundations embeddings with elevation and terrain attributes derived from SRTM. The workflow trains a separate Random Forest classifier for each year and applies temporal rules to reconcile annual predictions. Where embeddings are missing, the workflow uses data from a designated fallback year.",
+      "contribution": "I implemented the classification in Python and Google Earth Engine, with tools for resuming interrupted analyses and exporting results. A language model can prepare a processing request and interpret stored accuracy tables. The analyst reviews and approves each request before execution.",
       "outputs": [
-        "An interactive 12-class map with an annual comparison",
-        "A 10 m GeoTIFF export of a selected tile from Colab",
-        "Saved accuracy tables and confusion matrices",
-        "A separate Streamlit interface for maps and accuracy reports"
+        "Annual and final land-cover maps for 12 classes",
+        "Georeferenced 10 m raster tiles in GeoTIFF format",
+        "Confusion matrices and class-specific accuracy estimates",
+        "A Streamlit interface for reviewing maps and validation results"
       ],
-      "limits": "The accuracy assessment uses an internal holdout sample. Nearby observations may be similar, so testing in new areas still matters. Running the notebook requires Earth Engine access and permission to use the source data.",
+      "limits": "Internal validation estimates performance within the available sample. Spatial dependence between training and validation observations can inflate that estimate. Assessing transferability requires independent reference data from the target region. Reproduction requires access to Earth Engine and the source datasets.",
       "colab": "https://colab.research.google.com/github/hamedsabzchi/libya-automated-land-cover-mapping/blob/main/python/Libya_Land_Cover_Assistant.ipynb",
       "country": "Libya",
       "image": "tripoli",
@@ -36,23 +36,23 @@
     },
     {
       "slug": "bioclimate",
-      "title": "Climate zones across Libya",
+      "title": "Bioclimatic zoning in Libya",
       "short": "Bioclimatic zoning",
       "category": "Climate",
-      "tag": "Emberger Q₂ · Earth Engine",
+      "tag": "Emberger Q₂ · Climate data",
       "repo": "libya-emberger-bioclimate",
       "doi": "10.5281/zenodo.22151541",
-      "intro": "Five combinations of rainfall and temperature data reveal where climate classifications depend on the dataset.",
-      "question": "If two climate datasets cover the same years, do they put the boundary between arid and semi-arid land in the same place?",
-      "method": "I calculate the Emberger moisture index and winter temperature classes using WorldClim, TerraClimate, ERA5-Land and CHIRPS. A comparison over a shared period, such as 1991–2020, isolates the effect of switching between TerraClimate and ERA5-Land.",
-      "contribution": "I implemented the calculations in Earth Engine JavaScript and Python. The notebook lets users change the reference period, compare classifications and export the underlying index alongside the resulting zones.",
+      "intro": "Five combinations of precipitation and temperature data reveal where the choice of climate product shifts the boundary between arid and semi-arid zones.",
+      "question": "Sensitivity to climate data and reference period",
+      "method": "The analysis applies the Emberger pluviothermic quotient (Q₂) and winter temperature classes to inputs from WorldClim, TerraClimate, ERA5-Land and CHIRPS. A common reference period allows the effect of dataset selection to be examined separately from differences in the years covered.",
+      "contribution": "I implemented the analysis in JavaScript and Python for Google Earth Engine. For each comparison, the workflow maps the extent of agreement and the number of moisture classes separating the two estimates at each location.",
       "outputs": [
-        "Historical and recent climate zones",
-        "Winter temperature classes and moisture index values",
-        "Maps showing where two datasets agree and how many classes separate them",
-        "Regional area estimates and GeoTIFF exports"
+        "Bioclimatic zones for selected reference periods",
+        "Continuous Q₂ estimates and winter thermal classes",
+        "Spatial agreement and differences between classifications",
+        "Area estimates by zone and GeoTIFF exports"
       ],
-      "limits": "Agreement between datasets shows sensitivity to the inputs. Checking accuracy requires observations from independent weather stations. Crop suitability also depends on soil, water access and crop requirements.",
+      "limits": "The comparison quantifies sensitivity to the choice of climate product. Independent station observations are needed to evaluate local accuracy. Agricultural suitability also depends on soil conditions, water access and crop requirements.",
       "colab": "https://colab.research.google.com/github/hamedsabzchi/libya-emberger-bioclimate/blob/main/python/02_full_bioclimate_colab.ipynb",
       "country": "Libya",
       "image": "marzuq",
@@ -62,23 +62,23 @@
     },
     {
       "slug": "growing-period",
-      "title": "How long can crops grow?",
+      "title": "Length of the growing period in Libya",
       "short": "Length of growing period",
       "category": "Crop water",
       "tag": "Water balance · SoilGrids",
       "repo": "libya-length-of-growing-period",
       "doi": "10.5281/zenodo.22181790",
-      "intro": "A monthly water balance shows how much the length of a potential growing season depends on water stored in the soil.",
-      "question": "How many months are both warm and wet enough for growth when the soil can carry water from one month into the next?",
-      "method": "I start each growing year in November and follow rainfall, temperature, evaporative demand and soil water through October. The model tests two moisture rules. I count the qualifying months each year and map the median for each pixel across years.",
-      "contribution": "I built the Earth Engine and Python versions, a Colab interface and tests. Users can choose a fixed storage capacity or a spatial estimate based on SoilGrids for the top 60 cm of soil. The rainfall options include CHIRPS, TerraClimate and ERA5-Land.",
+      "intro": "A monthly water balance quantifies the sensitivity of the growing period to rainfall, evaporative demand and soil water storage.",
+      "question": "Seasonal water balance and soil storage",
+      "method": "The model tracks soil water from November to October. At each grid cell, it calculates the number of months that meet temperature and moisture requirements. Repeating the analysis under two moisture criteria shows how the choice of criterion affects the median growing period.",
+      "contribution": "I implemented both methods in Python and Google Earth Engine. Comparing a fixed storage capacity with estimates derived from SoilGrids for the upper 60 cm of soil isolates the influence of soil storage. Alternative rainfall inputs include CHIRPS, TerraClimate and ERA5-Land.",
       "outputs": [
-        "Annual and median growing-period estimates",
-        "Comparisons of water storage and moisture rules",
-        "Class areas and maps for the selected years",
-        "GeoTIFF exports with the selected settings"
+        "Annual estimates and the median growing period at each grid cell",
+        "Sensitivity to the moisture criterion and soil storage capacity",
+        "Area by growing-period class for the selected years",
+        "GeoTIFF maps with the corresponding model settings"
       ],
-      "limits": "The indicator describes climate potential. It cannot determine a crop-specific planting date or yield on its own. Soil storage capacity is an assumption about the reservoir, and actual soil moisture at the beginning of a season can differ.",
+      "limits": "The growing period represents climatic potential. Crop-specific planting dates and yield depend on management, cultivar and local conditions. Uncertainty in initial soil moisture can affect the onset of the modelled season.",
       "colab": "https://colab.research.google.com/github/hamedsabzchi/libya-length-of-growing-period/blob/main/python/02_full_lgp_colab.ipynb",
       "country": "Libya",
       "image": "kufra",
@@ -88,23 +88,23 @@
     },
     {
       "slug": "agricultural-analysis",
-      "title": "Assessing farmland in Cameroon",
+      "title": "Maize suitability in Cameroon",
       "short": "Agricultural data for Parcel A",
       "category": "Agricultural planning",
-      "tag": "Python · Geospatial data",
+      "tag": "Crop suitability · Climate scenarios",
       "repo": "parcel-a-agri-geospatial",
       "doi": "",
-      "intro": "For a proposed 5,127-hectare study area, I checked 48 data sources before comparing maize suitability and yield scenarios.",
-      "question": "Which agricultural datasets cover the study area, and how much can they tell us before the boundary is confirmed?",
-      "method": "I started with seven boundary points and compared the calculated area with the area in the source report. A second notebook checks coverage, resolution, missing values, access and licensing. A third assembles maps, historical series and maize scenarios.",
-      "contribution": "I built a Python inventory and an offline dashboard. For the maize extension, the workflow checks 254 additional rasters and reads only the windows that intersect the study area. It compares four future periods, three climate scenarios and five models.",
+      "intro": "An assessment of 48 geospatial data sources supports comparisons of maize suitability and yield projections for a proposed 5,127 ha study area.",
+      "question": "Data quality and scenario design",
+      "method": "I reconstructed the proposed boundary from seven survey points, compared the calculated area with the source report, and assessed each dataset for spatial coverage, resolution, coordinate reference system, missing values and licensing conditions.",
+      "contribution": "I developed a Python workflow to extract the relevant portions of 254 additional raster files. An offline dashboard compares historical conditions with maize projections across four future periods, three climate scenarios and five models.",
       "outputs": [
-        "A mapped candidate boundary and area check",
-        "A 48-source inventory with sample and access checks",
-        "Historical series and modeled maize scenarios",
-        "An offline dashboard with maps, filters and tables"
+        "A provisional parcel boundary and an independent area calculation",
+        "A catalogue of 48 datasets with coverage and access checks",
+        "Historical series and projections of maize suitability and yield",
+        "An offline dashboard with linked maps, tables and scenario filters"
       ],
-      "limits": "The landowner still needs to confirm the candidate boundary. The future 1 km continuous suitability layer remains unavailable pending verified source files. Model scenarios alone cannot establish farm performance.",
+      "limits": "The assessment remains provisional pending landowner confirmation of the boundary. The continuous 1 km layer for future suitability awaits verified source data. Farm-level yield estimates would also require local observations of management and production.",
       "colab": "https://colab.research.google.com/github/hamedsabzchi/parcel-a-agri-geospatial/blob/main/notebooks/03_data_inventory_visualization.ipynb",
       "country": "Cameroon",
       "image": "cameroon",
@@ -327,45 +327,45 @@
   "email": "h.sabzchi.d@gmail.com",
   "location": "Rome, Italy",
   "bio": [
-    "I’m a water engineer and geospatial specialist at the Food and Agriculture Organization of the United Nations (FAO) in Rome. I use satellite imagery and field measurements to study how much water crops use and where drought or flooding threatens farmland.",
-    "My first projects took me into irrigation networks in Iran. For my PhD at the University of Tabriz, I used satellite data to estimate wheat yield and water use. I also studied crop water productivity at the University of Alberta.",
-    "Alongside my work at FAO, I build tools in Python and Google Earth Engine that other researchers can use to map land cover, compare climate data and estimate the length of the growing season."
+    "Dr Hamed Sabzchi Dehkharghani is a water engineer with 15 years of experience in engineering consultancy, applied research and international development. At the Food and Agriculture Organization of the United Nations (FAO), he specialises in the use of Earth observation for agricultural water management and climate risk assessment.",
+    "He is the lead author of FAO reports on agricultural drought in Syria, flood impacts in Sudan and vegetation change during the conflict in Lebanon. He also coordinates geospatial analysis for Libya’s Green Climate Fund readiness activities, working with national counterparts on water access, crop suitability and climate risk.",
+    "He holds a PhD in Agricultural Engineering from the University of Tabriz, where he also completed postdoctoral research on urban water demand. At the University of Alberta, he developed remote sensing methods to estimate crop evapotranspiration and water productivity."
   ],
   "featured": [
     {
       "index": 1,
-      "title": "Water demand across Tabriz",
-      "text": "During the pandemic, water use fell in some higher-income neighborhoods and rose in garden houses on the edge of Tabriz. A citywide average would have hidden that shift."
+      "title": "Spatial patterns of urban water demand",
+      "text": "During the pandemic, household water use in Tabriz rose in areas with lower land values and fell in areas with higher land values. Our models generally produced more stable estimates at grid resolutions of 600–700 m."
     },
     {
       "index": 2,
-      "title": "Water conservation in the Urmia basin",
-      "text": "Our team worked with farmers on ways to conserve water that fit the crops they grow and the equipment they already use."
+      "title": "Irrigation management in the Lake Urmia basin",
+      "text": "Farmers evaluated measures including drip irrigation, ring basins and mulching. Mean water application efficiency reached 83% at the field scale. Estimating savings across the basin requires a separate assessment of consumptive use."
     },
     {
       "index": 11,
-      "title": "Wheat yield before harvest",
-      "text": "Can we tell which rain-fed fields have higher yield potential before harvest? We used satellite observations to distinguish differences between wheat fields."
+      "title": "Preharvest assessment of rainfed wheat",
+      "text": "We used satellite observations to differentiate rainfed wheat fields by yield potential before harvest. The field-level analysis captured spatial variability that can be lost when production is aggregated across a region."
     }
   ],
   "assessments": [
     {
       "index": 0,
       "place": "Syria",
-      "title": "Agricultural drought",
-      "text": "I led an assessment of where drought affected agriculture from 2021 to 2025, how often it returned and how long it lasted."
+      "title": "Agricultural drought and exposure",
+      "text": "The 2021–2025 assessment identified recurrent drought in rainfed cropland and grazing areas. In 2025, we estimated that more than 65% of Syria’s population was potentially exposed to severe or extreme drought."
     },
     {
       "index": 5,
       "place": "Sudan",
-      "title": "Floods and farmland",
-      "text": "I led a study of flooding from 2012 to 2024 to help early warning teams identify agricultural areas repeatedly exposed to flooding."
+      "title": "Flood exposure of agricultural land",
+      "text": "We reconstructed flood extent from satellite observations spanning 2012–2024. The resulting maps identify agricultural areas subject to repeated inundation and provide a baseline for early warning."
     },
     {
       "index": 4,
       "place": "Lebanon",
-      "title": "Vegetation change during conflict",
-      "text": "For FAO and UNITAR, I compared Landsat observations with a 2019–2023 baseline and checked vegetation losses on farms and in forests against very high resolution images."
+      "title": "Vegetation loss during conflict",
+      "text": "For the joint FAO–UNITAR assessment, I compared Landsat vegetation indices with a 2019–2023 baseline and used very high-resolution imagery to verify losses in cropland and forests."
     }
   ],
   "positions": [
@@ -373,31 +373,31 @@
       "Nov 2024 – present",
       "Geospatial Specialist",
       "FAO Headquarters · Rome, Italy",
-      "I coordinate geospatial inputs for climate planning in Libya. I also used Sentinel-1 and Sentinel-2 to map saline and non-saline water bodies at 20 m. The classifier reached 94% overall accuracy on a 30% holdout sample."
+      "I coordinate geospatial analysis for climate adaptation planning in Libya, guide field sampling and validate satellite products. For Libya’s water bodies, I combined Sentinel-1 and Sentinel-2 data to distinguish saline and non-saline waters at 20 m resolution. The classification achieved 94% overall accuracy on a 30% holdout sample (kappa = 0.89)."
     ],
     [
       "Mar – Oct 2024",
       "National Expert on Water Productivity and Reporting",
-      "FAO Iran",
-      "I developed irrigation performance protocols for pilot sites in Kerman, Yazd and Khorasan Razavi and helped teams assess ways to reduce water losses."
+      "FAO · Tehran, Iran",
+      "Developed standard protocols for evaluating irrigation performance in Kerman, Yazd and Khorasan Razavi. Assessed non-productive water use, prepared technical specifications and coordinated final project reporting."
     ],
     [
       "2021 and 2022",
-      "Water and Irrigation Management Consultant",
-      "FAO Iran",
-      "I worked on water and soil rehabilitation after flooding, then developed an action plan for reducing evapotranspiration in the Urmia Lake Basin."
+      "National Consultant, Water and Irrigation Management",
+      "FAO · Tehran, Iran",
+      "Supported post-flood recovery of agricultural land and water infrastructure in three provinces in 2021. In 2022, developed an action plan to reduce evapotranspiration in the Lake Urmia basin."
     ],
     [
       "2018 – 2019",
-      "Earth observation research",
+      "Researcher in Earth Observation",
       "University of Alberta · Edmonton, Canada",
-      "I used satellite data to estimate evapotranspiration and water productivity and to study crop yield."
+      "Developed satellite methods for estimating evapotranspiration and water productivity in support of crop monitoring and yield prediction."
     ],
     [
       "2010 – 2021",
-      "Irrigation engineering assignments",
+      "Irrigation and drainage engineering",
       "Farazab, Nehadab and Ravanab Ariya · Iran",
-      "I evaluated the 1,700-hectare Goordian network and contributed to design and supervision of the 3,200-hectare Gigaj irrigation and drainage network."
+      "Coordinated performance audits of the 1,700 ha Goordian irrigation system. Contributed to hydrological studies, hydraulic performance assessments, design and construction supervision for the 3,200 ha Gigaj irrigation and drainage network."
     ]
   ],
   "degrees": [
@@ -405,13 +405,13 @@
       "2013 – 2020",
       "PhD in Agricultural Engineering",
       "University of Tabriz",
-      "Irrigation and drainage. My dissertation studied wheat evapotranspiration, yield and water productivity using remote sensing."
+      "Irrigation and drainage. Doctoral research on satellite estimates of wheat evapotranspiration, yield and water productivity."
     ],
     [
       "2009 – 2012",
       "MSc in Agricultural Engineering",
       "Urmia University",
-      "Irrigation and drainage. I evaluated the performance of the Goordian pressurized irrigation system."
+      "Irrigation and drainage. Thesis on the hydraulic performance of the Goordian sprinkler and drip irrigation network."
     ],
     [
       "2005 – 2009",
@@ -423,13 +423,13 @@
   "talks": [
     [
       "July 2026",
-      "Acute malnutrition risk in South Sudan",
-      "I co-authored a contribution to ICAS X in Kraków on modeling how the risk of acute malnutrition varies across places, seasons and livelihood systems."
+      "Modelling acute malnutrition risk in South Sudan",
+      "Co-authored a study of spatial and temporal variation in malnutrition risk across livelihood systems for the 10th International Conference on Agricultural Statistics in Kraków."
     ],
     [
       "November 2025",
-      "Flood monitoring in Sudan",
-      "I presented the Sudan flood assessment at the MAMI WATA course and workshop at Sapienza University of Rome."
+      "Satellite assessment of flood impacts in Sudan",
+      "Presented FAO’s historical assessment of agricultural flood exposure at the MAMI WATA course and workshop, Sapienza University of Rome."
     ]
   ]
 }

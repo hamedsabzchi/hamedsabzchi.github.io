@@ -69,6 +69,7 @@ small,.credit,figcaption,.bibliography-note{font-size:.875rem;line-height:1.52;c
 .identity .kicker{margin-bottom:1.43rem;font-size:clamp(.8rem,.97vw,.91rem);letter-spacing:.083em}
 .identity h1{font-size:min(5.58vw,5rem);line-height:1.025;letter-spacing:-.052em;white-space:nowrap;margin-left:-.035em;text-wrap:nowrap}
 .identity h1 em{color:var(--pine);font-weight:400}
+.identity .degree{font-size:.38em;letter-spacing:-.025em;color:var(--pine)}
 .occupation{margin:1.44rem 0 1rem;font-weight:700;font-size:clamp(1rem,1.26vw,1.17rem);letter-spacing:-.015em}
 .occupation span{margin-inline:4px;color:#75978e}
 .identity .lead{max-width:29em}
