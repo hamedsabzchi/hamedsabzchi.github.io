@@ -25,6 +25,13 @@ if(typeof document!=='undefined') {
   document.documentElement.classList.remove('no-js');
   const get=(s,root=document)=>root.querySelector(s);
   const many=(s,root=document)=>[...root.querySelectorAll(s)];
+  // Browsers need the explicit filename for offline copies opened from disk.
+  if(location.protocol==='file:'){
+    many('a[href]').forEach(a=>{
+      const href=a.getAttribute('href');
+      if(/^\.\.?\/(?:#.*)?$/.test(href)) a.setAttribute('href',href.replace('/','/index.html'));
+    });
+  }
   const menu=get('.burger'),nav=get('#primary');
   if(menu&&nav){
     function toggle(open) {menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);}
